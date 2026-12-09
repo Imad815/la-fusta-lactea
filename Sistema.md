@@ -24,42 +24,54 @@ Aquests són els components principals:
 
 ##### Estructura
 
-**Xarxa (com es connecten els aparells)**
+**Xarxa (VLANs)**
 
-- **Switchos → Ordinadors i servidor:** els connecten a la xarxa.
-- **Tallafocs → Switchos:** controla el que entra i el que surt cap a Internet.
+El router té tres VLANs. Cadascuna es fa servir per a una zona de l'empresa:
 
-**Programes (qui fa servir cada programa)**
+- **VLAN 10 – Oficina**
+  - S'utilitza a: l'oficina.
+  - Qui hi és: direcció, administració i personal d'oficina.
+  - Equips: ordinadors d'oficina.
+  - Accedeixen a: l'ERP i els fitxers (VLAN 30).
+- **VLAN 20 – Taller**
+  - S'utilitza a: el taller.
+  - Qui hi és: treballadors del taller.
+  - Equips: ordinadors del taller, amb el programa de tall.
+  - Accedeix a: l'ERP (VLAN 30).
+- **VLAN 30 – Servidors**
+  - S'utilitza a: la sala de comunicacions.
+  - Equips: servidor de gestió (Odoo), servidor de fitxers (Nextcloud) i servidor de còpies.
+  - Només hi accedeixen les altres VLANs, i només als serveis que necessiten.
 
-- **Ordinadors d'oficina → Programa de gestió:** porten clients, projectes i comptabilitat.
-- **Ordinadors del taller → Programa de gestió:** consulten les feines i avisen d'incidències.
-- **Ordinadors del taller → Programa de tall:** preparen i fan el tall.
-- **Programa de gestió → Base de dades:** guarda i llegeix les dades.
-- **Programa de gestió ↔ Programa de tall:** l'ERP envia les feines i el programa de tall torna el material gastat.
-- **Web de l'empresa → Programa de gestió:** les peticions dels clients arriben a l'ERP.
-- **Programa de còpies → Base de dades:** en fa còpies.
+El router decideix quines VLANs poden parlar entre elles. La VLAN 10 i la VLAN 20 arriben a la VLAN 30, però no entre elles.
 
-El servidor executa el programa de gestió, la base de dades, el programa de tall i el programa de còpies.
+**Programes (qui fa servir què)**
+
+- **Ordinadors d'oficina → ERP:** porten clients, projectes i comptabilitat.
+- **Ordinadors d'oficina → Fitxers:** guarden i obren documents.
+
+- **Ordinadors del taller → ERP:** consulten les feines i avisen d'incidències.
+- **Programa de tall ↔ ERP:** l'ERP envia les feines i el programa de tall torna el material gastat.
+
+- **Web de l'empresa → ERP:** les peticions dels clients arriben a l'ERP.
+- **Còpies → ERP i fitxers:** copia les seves dades.
 
 ##### Entorn
 
-**Actors (les persones que fan servir el sistema)**
+**Actors (les persones)**
 
-- **Direcció i administració**
+- **Direcció i administració** (VLAN 10)
   - Volen: portar la comptabilitat i controlar l'empresa.
-  - Fan servir: ordinadors d'oficina i programa de gestió.
-- **Personal d'oficina**
+  - Fan servir: ordinadors d'oficina, ERP i fitxers.
+- **Personal d'oficina** (VLAN 10)
   - Volen: portar clients, projectes i pressupostos.
-  - Fan servir: ordinadors d'oficina i programa de gestió.
-- **Treballadors del taller**
+  - Fan servir: ordinadors d'oficina, ERP i fitxers.
+- **Treballadors del taller** (VLAN 20)
   - Volen: consultar feines, fer el tall i avisar d'incidències.
-  - Fan servir: ordinadors del taller, programa de gestió i programa de tall.
+  - Fan servir: ordinadors del taller, ERP i programa de tall.
 - **Clients**
   - Volen: conèixer l'empresa i demanar informació.
   - Fan servir: la web de l'empresa.
-
-- De moment, cap altre sistema extern interactua amb el sistema de La FUSTA.
-
 
 
 ##### Diagrames
