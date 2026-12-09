@@ -76,7 +76,7 @@ El router decideix quines VLANs poden parlar entre elles. La VLAN 10 i la VLAN 2
 
 ##### Diagrames
 - **Diagrama 1:** els components, els programes del servidor i els actors.
-   ![Diagrama 1](diagrama_sistema_fusta_components.png)  
+   ![Diagrama 1](diagrama_components_fusta_servidors.png)  
   
 - **Diagrama 2:** la xarxa i el suport (switchos, tallafocs, SAI i antivirus).
-   ![Diagrama 2](diagrama_sistema_fusta_xarxa.png) 
+   ![Diagrama 2](diagrama_xarxa_fusta_vlan_numerades.png) 
